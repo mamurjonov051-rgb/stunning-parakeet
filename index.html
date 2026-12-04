@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDNOVA - Tibbiy platforma</title>
+    <link rel="stylesheet" href="./dima.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>✚ MEDNOVA</h2>
+    <p class="subtitle">HEALTH SYSTEM</p>
+
+    <nav>
+        <button onclick="showPage('dashboard')">▦ Bosh sahifa</button>
+        <button onclick="showPage('patients')">♙ Bemorlar</button>
+        <button onclick="showPage('doctors')">⚕ Shifokorlar</button>
+        <button onclick="showPage('appointments')">▣ Qabul jadvali</button>
+        <button onclick="showPage('prescriptions')">▤ Retseptlar</button>
+    </nav>
+
+    <div class="sidebar-bottom">MEDNOVA © 2026</div>
+</div>
+
+<main>
+    <header>
+        <div>
+            <h3>Tibbiyot boshqaruv tizimi</h3>
+            <p>MEDNOVA platformasiga xush kelibsiz!</p>
+        </div>
+        <div class="admin">👤 Administrator</div>
+    </header>
+
+    <section id="dashboard" class="page">
+        <h1>Boshqaruv paneli</h1>
+
+        <div class="stats">
+            <div class="stat">
+                <span>Jami bemorlar</span>
+                <h2 id="patientCount">0</h2>
+            </div>
+            <div class="stat">
+                <span>Shifokorlar</span>
+                <h2 id="doctorCount">0</h2>
+            </div>
+            <div class="stat">
+                <span>Qabullar</span>
+                <h2 id="appointmentCount">0</h2>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Tezkor amallar</h2>
+            <button onclick="showPage('patients')">Bemor qo‘shish</button>
+            <button onclick="showPage('appointments')">Qabul belgilash</button>
+            <button onclick="showPage('prescriptions')">Retsept yozish</button>
+        </div>
+    </section>
+
+    <section id="patients" class="page hidden">
+        <h1>Bemorlar</h1>
+        <div class="panel">
+            <input id="patientName" placeholder="Bemor ismi">
+            <input id="patientPhone" placeholder="Telefon raqami">
+            <button onclick="addPatient()">+ Bemor qo‘shish</button>
+        </div>
+        <div class="panel">
+            <input id="patientSearch" placeholder="Bemor qidirish..." oninput="renderPatients()">
+            <div id="patientList"></div>
+        </div>
+    </section>
+
+    <section id="doctors" class="page hidden">
+        <h1>Shifokorlar</h1>
+        <div class="panel">
+            <input id="doctorName" placeholder="Shifokor ismi">
+            <input id="doctorSpecialty" placeholder="Mutaxassisligi">
+            <button onclick="addDoctor()">+ Shifokor qo‘shish</button>
+        </div>
+        <div class="panel">
+            <div id="doctorList"></div>
+        </div>
+    </section>
+
+    <section id="appointments" class="page hidden">
+        <h1>Qabul jadvali</h1>
+        <div class="panel">
+            <input id="appointmentPatient" placeholder="Bemor ismi">
+            <input id="appointmentDoctor" placeholder="Shifokor ismi">
+            <input id="appointmentDate" type="date">
+            <button onclick="addAppointment()">Qabul belgilash</button>
+        </div>
+        <div class="panel">
+            <div id="appointmentList"></div>
+        </div>
+    </section>
+
+    <section id="prescriptions" class="page hidden">
+        <h1>Elektron retseptlar</h1>
+        <div class="panel">
+            <input id="prescriptionPatient" placeholder="Bemor ismi">
+            <input id="medicine" placeholder="Dori nomi">
+            <input id="dose" placeholder="Dozasi">
+            <button onclick="addPrescription()">Retsept saqlash</button>
+        </div>
+        <div class="panel">
+            <div id="prescriptionList"></div>
+        </div>
+    </section>
+</main>
+
+<script src="./dima.js"></script>
+</body>
+</html>
